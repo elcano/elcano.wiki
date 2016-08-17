@@ -209,6 +209,10 @@ Data originates (or is formatted from another form) as:
 *    C3: CommandedSpeed, CommandedTurnAngle.
 
 ## Serial Commands
+Documentation/CommunicationsRequirements.html
+
+Documentation/SerialCmd.html
+
 There are two formats for the keyword. Those starting with '$' are comma separated values, followed by a checksum. Commands starting with a character other than '$' have arguments grouped by braces into keywords and values. The former may be used with instruments; the latter is the format used for interprocessor communication.
 
 ###DRIVE
@@ -292,5 +296,58 @@ $LNKSEG,index,nextIndex,PositionEast,PositionNorth,bearing,width,speed
 
 
 #System Design
+
+##Naming Conventions
+Magellan did not sail around the world, since he died in the Philippines. The first people to circumnavigate the globe were 18 members of Magellan's crew, under the leadership of Juan Sebastian Elcano (http://en.wikipedia.org/wiki/Juan_Sebastián_Elcano).
+
+##Software Development Tools
+Arduino IDE: ARDUINO 1.6.9
+The Arduino Software (IDE) to write the C/C++ code that will compile and run on the Arduino boards to control the trike.
+
+GitHub
+Used for source control and managing project files.
+
+Slack
+Used for inter team communication.
+
+Kerika
+Used for managing the scrum boards and various tasks.
+
 #Component Description
+##Component Identifier
+###Software
+Code is provided for each of the micro-controllers in the vehicle.  These are .ino files for the Arduino environment, but they are really just text files of C code. Thus they should run on almost any other machine, as long as the Arduino library routines are provided. The micro controllers are:
+
+*    C1: Traction, throttle control
+
+This unit is the purchased e-bike motor control unit used to send battery power to the hub motor
+*    C2: Dual mode control
+
+Decides whether to use C3 commands  RC, or joystick commands to control the vehicle.
+*    C3: Pilot
+
+Presents C2 with a segment of the path
+*    C4: Path Planner
+
+Reads a map and produces a route to the destination
+*    C5: Obstacle Detection
+
+Reports if there is anything in the way
+*    C6: Navigator
+
+Reads all the sensors and figures out vehicle location
+*    C7: Visual Data Management
+
+Filters smart camera output for lane following, cone detection and obstacle detection
+
+
 #Cost Estimate
+##Bike Bill of Materials (vehicle #1 as of 2011)
+Documentation/Elcano_BOM.html
+Documentation/Elcano_BOM.xls
+
+This comes to about $3,700 in materials.
+
+##Sonar Bill of Materials (2015)
+Documentation/Sonars_BOM.xls
+
